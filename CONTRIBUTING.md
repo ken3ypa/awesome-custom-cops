@@ -24,9 +24,12 @@ recipes/<category>/<recipe_name>/
 └── cop_spec.rb    # RSpec using `require_relative "cop"` and `:config`
 ```
 
-Then add a one-line row to both:
+Then add a one-line row to:
 1. `recipes/<category>/README.md`
 2. The root `README.md` catalog table
+3. `skills/adopt-custom-cop/references/catalog.md`
+
+(`bundle exec rspec` enforces that all three stay in sync.)
 
 ## Link durability rules (for optional references)
 

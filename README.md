@@ -21,6 +21,21 @@ recipes/<category>/<recipe_name>/
 2. Copy `cop.rb` into your app (for example, `lib/rubocop/cop/custom/<name>.rb`).
 3. Require and scope it in `.rubocop.yml`, then customize `MSG`, `Include`, or the AST matcher for your codebase.
 
+## Use with Coding Agents (Agent Skills)
+
+Install the bundled [Agent Skills](skills/) into your Ruby / Rails project so your coding agent can audit your codebase, recommend matching recipes, or write new custom cops for you:
+
+```bash
+npx skills add ken3ypa/awesome-custom-cops
+```
+
+Included skills:
+- [`adopt-custom-cop`](skills/adopt-custom-cop/SKILL.md) — Inspects your Gemfile, `.rubocop.yml`, and codebase to recommend high-signal recipes with concrete findings, then adapts and installs the ones you pick.
+- [`author-custom-cop`](skills/author-custom-cop/SKILL.md) — Turns a team review comment or incident postmortem into a brand-new `RuboCop::Cop::Base` cop with `ExpectOffense` specs.
+
+Example prompt once installed:
+> "Scan this repository and suggest custom cops from awesome-custom-cops that would help here."
+
 ---
 
 ## Recipe Catalog (16 Recipes)
