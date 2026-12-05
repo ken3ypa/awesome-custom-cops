@@ -1,34 +1,42 @@
 # Contributing to Awesome Custom Cops
 
-Thanks for considering a contribution! This catalog focuses on **reusable custom cop ideas and patterns** rather than exhaustive lists of generic RuboCop gems.
+Contributions are welcome! This repository is built so that teams running **private repositories** can share anonymized custom cop recipes without needing a public source repo, and readers can also turn great patterns from **tech blogs or OSS projects** into clean, runnable recipes.
 
-## What makes a good entry?
+## What makes a good recipe?
 
-- **Solves a concrete, recurring problem** (migration safety, performance footguns, security hazards, upgrade guards, architecture boundaries, or flaky tests).
-- **Transferable**: Useful as inspiration beyond a single company's internal naming.
-- **Self-contained explanation**: Readers should understand what the cop prevents without having to open the external link first.
+- **Solves a concrete, recurring problem** (migration safety, performance footguns, security hazards, background job bugs, upgrade guards, or flaky tests).
+- **Standalone and minimal**: Easy to copy into another app and adapt (typically 15–60 lines of Ruby).
+- **Verified by RSpec**: Includes both offense and non-offense examples that pass `bundle exec rspec`.
 
-## Entry format
+## Submitting from a private repo or a public blog post
 
-```markdown
-### Short imperative title
-- **Why**: 1–2 sentences explaining the problem prevented and preferred alternative.
-- **Pattern**:
-  ```ruby
-  # bad
-  ...
+- **From your private repository**: Replace internal class/method names with generic domain names (`User`, `Order`, `Post`, etc.). No external link is required.
+- **Inspired by a tech blog or OSS repository**: Write a clean, minimal, original implementation tailored for reuse—do not copy-paste proprietary or copyrighted code verbatim—and credit the original article or commit-pinned source file under `## Inspired by`.
 
-  # good
-  ...
-  ```
-- **Reference**: Source name [`Department/CopName`](<commit-pinned-permalink>)
+## Recipe structure
+
+Create a folder under `recipes/<category>/<recipe_name>/`:
+
+```text
+recipes/<category>/<recipe_name>/
+├── README.md      # Why, Examples, Setup (.rubocop.yml), Customization ideas, Inspired by (optional)
+├── cop.rb         # RuboCop::Cop::Custom::<CopName> < Base
+└── cop_spec.rb    # RSpec using `require_relative "cop"` and `:config`
 ```
 
-## Link durability rules
+Then add a one-line row to both:
+1. `recipes/<category>/README.md`
+2. The root `README.md` catalog table
 
-To prevent link rot:
+## Link durability rules (for optional references)
 
-1. **Pin file links to a commit SHA or release tag** (for example, `https://github.com/<org>/<repo>/blob/<full-sha>/...` instead of `blob/main/...`), especially when linking into large application repositories where transitional cops may later be removed or moved.
-2. **Use repository root URLs** for the *Real-World Cop Repositories* section.
-3. **Tag non-English articles** with a language marker such as `[JP]`.
-4. Verify that every added URL returns HTTP 200 before opening a pull request.
+- Pin links to individual OSS files to a **full commit SHA or tag** instead of `main` / `master`.
+- Tag non-English articles with a language marker such as `[JP]`.
+
+## Verification
+
+Before opening a pull request, run:
+
+```bash
+bundle exec rspec
+```
