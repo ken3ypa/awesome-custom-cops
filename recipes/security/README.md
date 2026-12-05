@@ -1,15 +1,12 @@
 # Security & Safety Recipes
 
-Custom cops that block insecure defaults, weak cryptography, and thread-unsafe calls in production Ruby code.
+Custom cops that block insecure defaults, weak cryptography, dynamic dispatch hazards, and thread-unsafe calls in production Ruby code.
 
 ## Recipes
 
 | Recipe | What it prevents | Code |
 |---|---|---|
-| [`no_tls_verification_bypass`](no_tls_verification_bypass/) | Disabling TLS certificate or hostname verification (`VERIFY_NONE`, `verify: false`) | [`cop.rb`](no_tls_verification_bypass/cop.rb) · [`cop_spec.rb`](no_tls_verification_bypass/cop_spec.rb) |
-
-## Ideas welcome (open for PRs)
-
-- Flag weak hash algorithms such as MD5 / SHA-1 (inspired by GitHub [`GitHub/InsecureHashAlgorithm`](https://github.com/github/rubocop-github/blob/c73612fa0d6b9ff0e07c209d8a957abe995ed285/lib/rubocop/cop/github/insecure_hash_algorithm.rb))
-- Discourage `Object#send` with dynamic method names (inspired by GitHub [`GitHub/AvoidObjectSendWithDynamicMethod`](https://github.com/github/rubocop-github/blob/c73612fa0d6b9ff0e07c209d8a957abe995ed285/lib/rubocop/cop/github/avoid_object_send_with_dynamic_method.rb))
-- Forbid thread-unsafe `Dir.chdir` in multi-threaded apps (inspired by Discourse [`Discourse/NoChdir`](https://github.com/discourse/rubocop-discourse/blob/cf2d4fbb473b0f23bb805c851a1868d53957488d/lib/rubocop/cop/discourse/no_chdir.rb))
+| [`no_tls_verification_bypass`](no_tls_verification_bypass/) | Disabling TLS certificate or hostname verification (`VERIFY_NONE`, `verify: false`) | [`cop.rb`](no_tls_verification_bypass/cop.rb) · [`spec`](no_tls_verification_bypass/cop_spec.rb) |
+| [`insecure_hash_algorithm`](insecure_hash_algorithm/) | Accidental use of cryptographically broken MD5 / SHA-1 hashes | [`cop.rb`](insecure_hash_algorithm/cop.rb) · [`spec`](insecure_hash_algorithm/cop_spec.rb) |
+| [`avoid_dynamic_send`](avoid_dynamic_send/) | Runtime-computed `send` / `public_send` method names | [`cop.rb`](avoid_dynamic_send/cop.rb) · [`spec`](avoid_dynamic_send/cop_spec.rb) |
+| [`no_dir_chdir`](no_dir_chdir/) | Thread-unsafe process-global `Dir.chdir` calls under Puma / Sidekiq | [`cop.rb`](no_dir_chdir/cop.rb) · [`spec`](no_dir_chdir/cop_spec.rb) |

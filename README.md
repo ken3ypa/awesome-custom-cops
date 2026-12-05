@@ -23,28 +23,47 @@ recipes/<category>/<recipe_name>/
 
 ---
 
-## Recipe Catalog
+## Recipe Catalog (16 Recipes)
 
 ### [Database & Migrations](recipes/database/)
 | Recipe | What it prevents | Files |
 |---|---|---|
 | [Avoid `destroy_all`](recipes/database/avoid_destroy_all/) | Per-row `DELETE` queries and memory spikes from `destroy_all` | [`cop.rb`](recipes/database/avoid_destroy_all/cop.rb) · [`spec`](recipes/database/avoid_destroy_all/cop_spec.rb) |
 | [Avoid `dependent: :destroy`](recipes/database/avoid_dependent_destroy/) | Recursive Ruby-level cascading deletes on associations | [`cop.rb`](recipes/database/avoid_dependent_destroy/cop.rb) · [`spec`](recipes/database/avoid_dependent_destroy/cop_spec.rb) |
+| [No `add_reference` in Migrations](recipes/database/no_add_reference_in_migrations/) | Implicit non-concurrent index locks from `add_reference` / `t.references` | [`cop.rb`](recipes/database/no_add_reference_in_migrations/cop.rb) · [`spec`](recipes/database/no_add_reference_in_migrations/cop_spec.rb) |
+| [Avoid `connection.execute` for Reads](recipes/database/avoid_connection_execute_for_reads/) | Read-only `SELECT` queries hitting the primary DB instead of replicas | [`cop.rb`](recipes/database/avoid_connection_execute_for_reads/cop.rb) · [`spec`](recipes/database/avoid_connection_execute_for_reads/cop_spec.rb) |
+| [Require Column `comment:` in Migrations](recipes/database/require_column_comment_in_migrations/) | Undocumented database columns missing a `comment:` option | [`cop.rb`](recipes/database/require_column_comment_in_migrations/cop.rb) · [`spec`](recipes/database/require_column_comment_in_migrations/cop_spec.rb) |
 
 ### [Background Jobs](recipes/background_jobs/)
 | Recipe | What it prevents | Files |
 |---|---|---|
 | [No Keyword Args in Sidekiq Worker](recipes/background_jobs/no_keyword_args_in_sidekiq_worker/) | Runtime `ArgumentError` after Sidekiq JSON argument serialization | [`cop.rb`](recipes/background_jobs/no_keyword_args_in_sidekiq_worker/cop.rb) · [`spec`](recipes/background_jobs/no_keyword_args_in_sidekiq_worker/cop_spec.rb) |
+| [Require `idempotent!` on Workers](recipes/background_jobs/require_idempotent_worker/) | Shipping background workers without explicit retry/idempotency review | [`cop.rb`](recipes/background_jobs/require_idempotent_worker/cop.rb) · [`spec`](recipes/background_jobs/require_idempotent_worker/cop_spec.rb) |
+
+### [Rails Views, Controllers & Time](recipes/rails/)
+| Recipe | What it prevents | Files |
+|---|---|---|
+| [No `Time.new` Without Args](recipes/rails/no_time_new_without_args/) *(AutoCorrect)* | Bare `Time.new` using OS local time instead of `Time.current` | [`cop.rb`](recipes/rails/no_time_new_without_args/cop.rb) · [`spec`](recipes/rails/no_time_new_without_args/cop_spec.rb) |
+| [Require Literal `render` Path](recipes/rails/require_literal_render_path/) | Dynamic template/partial names that break grepability and static checks | [`cop.rb`](recipes/rails/require_literal_render_path/cop.rb) · [`spec`](recipes/rails/require_literal_render_path/cop_spec.rb) |
 
 ### [Security & Safety](recipes/security/)
 | Recipe | What it prevents | Files |
 |---|---|---|
 | [No TLS Verification Bypass](recipes/security/no_tls_verification_bypass/) | Shipping `OpenSSL::SSL::VERIFY_NONE` or `verify: false` to production | [`cop.rb`](recipes/security/no_tls_verification_bypass/cop.rb) · [`spec`](recipes/security/no_tls_verification_bypass/cop_spec.rb) |
+| [Flag Insecure Hash Algorithms](recipes/security/insecure_hash_algorithm/) | Accidental use of cryptographically weak MD5 / SHA-1 hashes | [`cop.rb`](recipes/security/insecure_hash_algorithm/cop.rb) · [`spec`](recipes/security/insecure_hash_algorithm/cop_spec.rb) |
+| [Avoid Dynamic `send`](recipes/security/avoid_dynamic_send/) | Runtime-computed `send` / `public_send` method names | [`cop.rb`](recipes/security/avoid_dynamic_send/cop.rb) · [`spec`](recipes/security/avoid_dynamic_send/cop_spec.rb) |
+| [No `Dir.chdir`](recipes/security/no_dir_chdir/) | Thread-unsafe process-global `Dir.chdir` calls under Puma / Sidekiq | [`cop.rb`](recipes/security/no_dir_chdir/cop.rb) · [`spec`](recipes/security/no_dir_chdir/cop_spec.rb) |
+
+### [Architecture](recipes/architecture/)
+| Recipe | What it prevents | Files |
+|---|---|---|
+| [Single Public Method Service](recipes/architecture/single_public_method_service/) | Service objects turning into grab-bag utility classes | [`cop.rb`](recipes/architecture/single_public_method_service/cop.rb) · [`spec`](recipes/architecture/single_public_method_service/cop_spec.rb) |
 
 ### [Testing](recipes/testing/)
 | Recipe | What it prevents | Files |
 |---|---|---|
 | [No FactoryBot in Migration Specs](recipes/testing/no_factory_bot_in_migration_specs/) | Historical migration specs breaking as ActiveRecord models evolve | [`cop.rb`](recipes/testing/no_factory_bot_in_migration_specs/cop.rb) · [`spec`](recipes/testing/no_factory_bot_in_migration_specs/cop_spec.rb) |
+| [No `sleep` in Specs](recipes/testing/no_sleep_in_specs/) | Slow, timing-flaky specs caused by hardcoded `sleep` calls | [`cop.rb`](recipes/testing/no_sleep_in_specs/cop.rb) · [`spec`](recipes/testing/no_sleep_in_specs/cop_spec.rb) |
 
 ---
 
