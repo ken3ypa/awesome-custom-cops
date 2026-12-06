@@ -1,13 +1,13 @@
 # Awesome Custom Cops
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Ruby 3.2+](https://img.shields.io/badge/ruby-3.2%2B-cc342d.svg)](.github/workflows/test.yml)
+[![Ruby 3.3+](https://img.shields.io/badge/ruby-3.3%2B-cc342d.svg)](.github/workflows/test.yml)
 [![RuboCop 1.72+](https://img.shields.io/badge/rubocop-1.72%2B-black.svg)](Gemfile)
 [![Agent Skills](https://img.shields.io/badge/agent%20skills-2%20included-2ea44f.svg)](skills/)
 
 Standalone RuboCop custom cops (`cop.rb` + `cop_spec.rb`) you can copy into a Ruby or Rails app.
 
-Most custom RuboCop cops live in private company repos or sit buried in blog posts. Copy a single cop from here into your own app and edit it for your conventions without adding another gem dependency. Every recipe runs against RuboCop in CI across Ruby 3.2 to 4.0.
+Most custom RuboCop cops live in private company repos or sit buried in blog posts. Copy a single cop from here into your own app and edit it for your conventions without adding another gem dependency. Every recipe runs against RuboCop in CI across Ruby 3.3 to 4.0.
 
 ## How to use a recipe
 
