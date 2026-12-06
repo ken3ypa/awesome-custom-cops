@@ -4,7 +4,7 @@
 
 Calling `destroy_all` loads every matching ActiveRecord object into memory and runs a separate `DELETE` statement (and callbacks) per row. On large tables this causes slow requests and high memory usage.
 
-Flagging `destroy_all` pushes callers to use `delete_all` or batched deletion instead, while `# rubocop:disable` remains available when callbacks are actually needed.
+Flagging `destroy_all` pushes callers to use `delete_all` or batched deletion instead, while `# rubocop:disable` remains available when callbacks are needed.
 
 ## Examples
 

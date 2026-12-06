@@ -41,7 +41,7 @@ end
 ## Setup
 
 1. Copy [`cop.rb`](cop.rb) to `lib/rubocop/cop/custom/single_public_method_service.rb`.
-2. Scope it strictly to your service classes in `.rubocop.yml`:
+2. Scope it to your service classes in `.rubocop.yml`:
 
 ```yaml
 require:

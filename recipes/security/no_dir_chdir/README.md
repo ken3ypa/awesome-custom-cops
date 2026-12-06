@@ -2,7 +2,7 @@
 
 ## Why
 
-`Dir.chdir` changes the current working directory for the entire OS process, not just the current thread. Under Puma, Sidekiq, or any multi-threaded runtime, concurrent requests can silently read or write files in the wrong directory (and Ruby emits a conflicting-chdir warning).
+`Dir.chdir` changes the working directory for the entire OS process, not only the current thread. Under Puma, Sidekiq, or any multi-threaded runtime, concurrent requests can read or write files in the wrong directory (and Ruby emits a conflicting-chdir warning).
 
 Pass `chdir:` directly to `Open3.capture3` / `Process.spawn` / `system`, or use absolute `Pathname` objects instead.
 

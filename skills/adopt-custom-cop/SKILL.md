@@ -15,56 +15,52 @@ Inspect the current Ruby or Rails repository, pick which recipes from `awesome-c
 
 ## Principles
 
-- **Ground every recommendation in actual repository signals** (Gemfile dependencies, directory layout, existing `.rubocop.yml`, and real code patterns). Never recommend a Sidekiq cop if the repo does not use Sidekiq, or a duplicate of a rule already enabled.
-- **Ask before modifying files** when running an audit/recommendation pass. Present a short ranked shortlist first and let the user pick which recipes to adopt.
-- **Adapt to local conventions**: match the repository's existing custom cop directory, Ruby namespace, RuboCop loading mechanism (`plugins:` vs `require:`), and test framework (RSpec vs Minitest).
+- Ground every recommendation in actual repository signals (Gemfile dependencies, directory layout, existing `.rubocop.yml`, and real code patterns). Skip Sidekiq cops when the repo has no Sidekiq, and skip rules already enforced.
+- Ask before editing files during an audit. Show a short ranked list first and let the user choose which recipes to adopt.
+- Match local conventions: keep the repository's existing custom cop directory, Ruby namespace, RuboCop loader (`plugins:` vs `require:`), `inherit_from:` layout, and test framework (RSpec vs Minitest).
 
----
+## Step 1: Inspect the target repository
 
-## Step 1: Inspect the Target Repository
+Gather these facts before making recommendations:
 
-Gather the following facts before recommending anything:
-
-1. **Stack & gems** (`Gemfile` / `Gemfile.lock`):
+1. Stack and gems (`Gemfile` / `Gemfile.lock`):
    - Rails / ActiveRecord? PostgreSQL vs MySQL?
    - Background jobs: Sidekiq (`sidekiq`), Solid Queue, GoodJob?
+   - Modularity: Packwerk (`packwerk` / `packages/` directory)?
    - Tests: RSpec (`rspec-rails`), FactoryBot (`factory_bot`), Minitest?
-   - RuboCop version and existing extensions (`rubocop-rails`, `rubocop-rspec`, `rubocop-performance`, etc.).
-2. **Existing RuboCop conventions** (`.rubocop.yml`, `.rubocop_todo.yml`):
-   - Where do existing custom cops live (e.g., `lib/rubocop/cop/`, `rubocop/cop/`, `spec/rubocop/cop/`)?
-   - What namespace do they use (e.g., `Custom/`, `MyApp/`, `Cop/`)?
-   - Are cops already covering any of the catalog patterns?
-3. **Codebase signals** (quick grep / directory checks using `references/catalog.md`):
-   - Read `references/catalog.md` in this skill directory for all recipes, stack prerequisites, and quick search heuristics.
-   - Check which directories exist (`db/migrate/`, `app/workers/`, `app/services/`, `app/controllers/`, `spec/migrations/`) and count concrete occurrences of risky patterns (e.g., `.destroy_all`, `dependent: :destroy`, `sleep`, `VERIFY_NONE`, `add_reference`, `Dir.chdir`, `Time.new`).
+   - RuboCop version and enabled extensions (`rubocop-rails`, `rubocop-rspec`, `rubocop-performance`, `strong_migrations`, `brakeman`).
+2. Existing RuboCop conventions (`.rubocop.yml`, `inherit_from:` files, `.rubocop_todo.yml`):
+   - Inspect `require:` entries in `.rubocop.yml` to locate existing custom cops (commonly `lib/rubocop/cop/`, `lib/cops/`, or `rubocop/cop/`) and their specs (`spec/rubocop/cop/`, `spec/rubocop/custom_cop/`).
+   - Note the Ruby namespace (`Custom/`, `MyApp/`, `Cop/`) and whether existing cops freeze legacy offenses in `.rubocop_todo.yml` or per-cop files (e.g. `.rubocop_<rule>.yml` loaded via `inherit_from:` with `inherit_mode: merge: [Exclude]`).
+   - Check whether existing cops or gems already cover any catalog pattern.
+3. Codebase signals (using `references/catalog.md`):
+   - Read `references/catalog.md` in this skill directory for all recipes, stack prerequisites, and grep heuristics.
+   - Scan `app/`, `lib/`, and `packages/` (if Packwerk is present), plus `db/migrate/` and `spec/` / `test/`.
+   - Count concrete matches (`.destroy_all`, `dependent: :destroy`, `sleep`, `VERIFY_NONE`, `rescue StandardError`, `add_reference`, `Dir.chdir`, `Time.new`).
 
----
+## Step 2: Present a ranked shortlist
 
-## Step 2: Present a Ranked Recommendation Shortlist
+Present 3 to 6 candidates in three groups:
 
-Present 3 to 6 fitting candidates grouped clearly:
+- High priority (matches found now): recipes with actual hits in the codebase, including the file count and 1 or 2 example paths.
+- Preventive guardrails (0 current hits, cheap to enable): recipes matching the stack that can be enabled immediately with zero cleanup.
+- Skipped (not applicable or already covered): briefly note why excluded categories were dropped (e.g. no Sidekiq, already covered by `strong_migrations`, `brakeman`, or `rubocop-rails`).
 
-- **High priority (real matches found now)**: Recipes with actual occurrences in the codebase. Include the file count and 1 or 2 example paths.
-- **Preventive guardrails (0 current hits, cheap to enable now)**: Recipes that match the project's stack and can be turned on immediately with zero cleanup cost.
-- **Skipped (not applicable or already covered)**: Briefly mention why irrelevant categories were excluded (e.g., no Sidekiq, already enforced by an existing cop).
+Ask the user which recipes to install.
 
-Ask the user which recipes they want to install.
+## Step 3: Install and adapt selected recipes
 
----
+For each approved recipe:
 
-## Step 3: Install and Adapt Selected Recipes
-
-For each recipe the user approves:
-
-1. **Obtain the recipe**:
+1. Get the recipe:
    - If working inside or alongside a local `awesome-custom-cops` checkout, read `recipes/<category>/<name>/cop.rb` and `cop_spec.rb`.
-   - Otherwise, fetch the recipe from `https://github.com/ken3ypa/awesome-custom-cops/tree/main/recipes/<category>/<name>` or implement the clean pattern described in `references/catalog.md`.
-2. **Adapt to the target project**:
+   - Otherwise, fetch the recipe from `https://github.com/ken3ypa/awesome-custom-cops/tree/main/recipes/<category>/<name>` or implement the pattern described in `references/catalog.md`.
+2. Adapt to the target project:
    - Rename `module Custom` to match the repository's existing custom cop namespace (keep `Custom` if none exists).
-   - Place the cop in the repository's convention (default: `lib/rubocop/cop/<namespace>/<name>.rb`) and its spec under `spec/rubocop/cop/<namespace>/<name>_spec.rb` (or Minitest equivalent).
-   - Tailor `MSG`, `Include:`, `Exclude:`, and domain method names (e.g., `ApplicationWorker`, `execute` vs `call`, `Time.zone.now` vs `Time.current`) to fit the codebase.
-   - Wire up `.rubocop.yml` using `require:` (or the project's existing loader).
-3. **Verify**:
+   - Place the cop and its spec in the repository's existing custom cop paths (default: `lib/rubocop/cop/<namespace>/<name>.rb` and `spec/rubocop/cop/<namespace>/<name>_spec.rb`).
+   - Adjust `MSG`, `Include:`, `Exclude:`, and domain method names (`ApplicationWorker`, `execute` vs `call`, `Time.zone.now` vs `Time.current`) to fit the codebase.
+   - Wire it up in `.rubocop.yml` with `require:` (or the project's existing loader).
+3. Verify:
    - Run the new cop's spec (`bundle exec rspec <spec_path>`).
    - Run `bundle exec rubocop --only <Department>/<CopName>` against the repository.
-   - If pre-existing offenses are found, report the count and offer to either fix them now or freeze existing files via `.rubocop_todo.yml` / `Exclude:` so only *new* code is blocked.
+   - If pre-existing offenses appear, report the count and offer to fix them now or freeze existing files using the repo's convention (either `.rubocop_todo.yml` or a dedicated `.rubocop_<rule>.yml` loaded via `inherit_from:` + `inherit_mode: merge: [Exclude]`) so new code is checked right away.

@@ -20,7 +20,7 @@ users.create!(email: "a@example.com")
 ## Setup
 
 1. Copy [`cop.rb`](cop.rb) to `lib/rubocop/cop/custom/no_factory_bot_in_migration_specs.rb`.
-2. Scope it strictly to migration specs in `.rubocop.yml`:
+2. Scope it to migration specs in `.rubocop.yml`:
 
 ```yaml
 require:
