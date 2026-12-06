@@ -2,7 +2,7 @@
 
 ## Why
 
-Hardcoded `sleep` calls in system or unit specs inflate CI runtime and still flake when CI runners are under heavy load. Replacing `sleep` with Capybara's built-in retry matchers (`have_content`, `have_selector`) or ActiveSupport's `travel` / `travel_to` makes test suites both faster and deterministic.
+Hardcoded `sleep` calls slow down CI and still flake when runners are busy. Use Capybara's waiting matchers (`have_content`, `have_selector`) or ActiveSupport's `travel` / `travel_to` instead.
 
 ## Examples
 

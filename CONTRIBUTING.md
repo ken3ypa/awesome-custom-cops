@@ -1,50 +1,48 @@
-# Contributing to Awesome Custom Cops
+# Contributing
 
-Contributions are welcome! This repository is built so that teams running **private repositories** can share anonymized custom cop recipes without needing a public source repo, and readers can also turn great patterns from **tech blogs or OSS projects** into clean, runnable recipes.
+Pull requests and recipe ideas are welcome. You do not need a public source repository to contribute: anonymized cops from private company repos are the whole point of this collection.
 
-## What makes a good recipe?
+## What belongs here
 
-- **Solves a concrete, recurring problem** (migration safety, performance footguns, security hazards, background job bugs, upgrade guards, or flaky tests).
-- **Standalone and minimal**: Easy to copy into another app and adapt (typically 15–60 lines of Ruby).
-- **Verified by RSpec**: Includes both offense and non-offense examples that pass `bundle exec rspec`.
+- A cop that catches a concrete, recurring mistake (unsafe migrations, background job bugs, security slip-ups, flaky tests, etc.).
+- Short, readable code (roughly 15 to 60 lines) that someone can copy and modify quickly.
+- RSpec tests covering both offenses and non-offenses.
 
-## Submitting from a private repo or a public blog post
+## Private repos vs. blog posts
 
-- **From your private repository**: Replace internal class/method names with generic domain names (`User`, `Order`, `Post`, etc.). No external link is required.
-- **Inspired by a tech blog or OSS repository**: Write a clean, minimal, original implementation tailored for reuse—do not copy-paste proprietary or copyrighted code verbatim—and credit the original article or commit-pinned source file under `## Inspired by`.
+- From a private repo: replace company-specific model and method names with generic ones (`User`, `Order`, `Post`). No external link needed.
+- From a blog post or OSS repo: write a clean, minimal implementation in your own words instead of pasting copyrighted code verbatim, and credit the source under `## Inspired by`.
 
-## Recipe structure
+## Adding a recipe
 
-Copy the starter scaffold from [`template/recipe/`](template/recipe/):
+Start from [`template/recipe/`](template/recipe/):
 
 ```bash
 cp -r template/recipe recipes/<category>/<recipe_name>
 ```
 
-Each recipe folder contains:
+Each recipe folder has three files:
 
 ```text
 recipes/<category>/<recipe_name>/
-├── README.md      # Why, Examples, Setup (.rubocop.yml), Customization ideas, Inspired by (optional)
+├── README.md      # Why, Examples, Setup, Customization ideas, Inspired by (optional)
 ├── cop.rb         # RuboCop::Cop::Custom::<CopName> < Base
 └── cop_spec.rb    # RSpec using `require_relative "cop"` and `:config`
 ```
 
-Then add a one-line row to:
+Then add a row to:
 1. `recipes/<category>/README.md`
-2. The root `README.md` catalog table
+2. Root `README.md`
 3. `skills/adopt-custom-cop/references/catalog.md`
 
-(`bundle exec rspec` enforces that all three stay in sync.)
+`bundle exec rspec` checks that all three stay in sync.
 
-## Link durability rules (for optional references)
+## Links
 
-- Pin links to individual OSS files to a **full commit SHA or tag** instead of `main` / `master`.
-- Tag non-English articles with a language marker such as `[JP]`.
+- Pin OSS source links to a full commit SHA or tag rather than `main` or `master`.
+- Tag non-English articles with a language code such as `[JP]`.
 
-## Verification
-
-Before opening a pull request, run:
+## Before opening a PR
 
 ```bash
 bundle exec rspec

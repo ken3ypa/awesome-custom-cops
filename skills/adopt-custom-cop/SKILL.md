@@ -2,7 +2,7 @@
 name: adopt-custom-cop
 description: >-
   Audit a Ruby or Rails repository against the Awesome Custom Cops recipe catalog,
-  recommend high-value custom RuboCop cops backed by concrete findings from the
+  recommend fitting custom RuboCop cops backed by concrete findings from the
   codebase, and install adapted cop.rb + RSpec + .rubocop.yml configuration.
   Use when the user asks to find custom cops suited to their current project,
   audit their Rails app for missing RuboCop guardrails, or adopt a recipe from
@@ -11,7 +11,7 @@ description: >-
 
 # Adopt Custom Cops
 
-Inspect the current Ruby / Rails repository, identify which custom RuboCop recipes from `awesome-custom-cops` would provide the highest signal for this codebase, and—once the user chooses—install and adapt them cleanly to match local conventions.
+Inspect the current Ruby or Rails repository, pick which recipes from `awesome-custom-cops` fit this codebase, and install the ones the user chooses using local conventions.
 
 ## Principles
 
@@ -42,9 +42,9 @@ Gather the following facts before recommending anything:
 
 ## Step 2: Present a Ranked Recommendation Shortlist
 
-Present 3–6 high-signal candidates grouped clearly:
+Present 3 to 6 fitting candidates grouped clearly:
 
-- **High priority (real matches found now)**: Recipes where you found actual occurrences in the codebase—include the file count / 1–2 concrete example paths.
+- **High priority (real matches found now)**: Recipes with actual occurrences in the codebase. Include the file count and 1 or 2 example paths.
 - **Preventive guardrails (0 current hits, cheap to enable now)**: Recipes that match the project's stack and can be turned on immediately with zero cleanup cost.
 - **Skipped (not applicable or already covered)**: Briefly mention why irrelevant categories were excluded (e.g., no Sidekiq, already enforced by an existing cop).
 

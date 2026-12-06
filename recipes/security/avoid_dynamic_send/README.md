@@ -4,7 +4,7 @@
 
 Calling `send` or `public_send` with a runtime variable or interpolated string breaks grepability, hides call graphs from static tools, and can introduce remote code execution bugs if untrusted input reaches the method name.
 
-Allowing literal symbols/strings while flagging dynamic arguments nudges developers toward explicit `case` dispatch.
+Allowing literal symbols and strings while flagging dynamic arguments pushes callers toward an explicit `case` statement.
 
 ## Examples
 

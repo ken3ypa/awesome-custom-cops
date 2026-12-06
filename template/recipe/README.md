@@ -2,7 +2,7 @@
 
 ## Why
 
-Explain in 1–2 short paragraphs what recurring bug, performance trap, or convention drift this custom cop prevents.
+Explain in a few sentences what bug or review headache this cop prevents.
 
 ## Examples
 
@@ -17,7 +17,7 @@ foo.preferred_method
 ## Setup
 
 1. Copy [`cop.rb`](cop.rb) to `lib/rubocop/cop/custom/example_rule.rb`.
-2. Enable it in `.rubocop.yml`:
+2. Add it to `.rubocop.yml`:
 
 ```yaml
 require:
@@ -29,10 +29,10 @@ Custom/ExampleRule:
     - app/**/*.rb
 ```
 
-## Customization ideas
+## Customization
 
-- Note any project-specific tweaks (scopes, method names, exceptions).
+- Note common tweaks (paths, method names, exceptions).
 
 ## Inspired by *(optional)*
 
-- Link to a blog post or commit-pinned OSS file if applicable. Omit this section for anonymized private-repo recipes.
+- Link to a blog post or commit-pinned OSS file if applicable. Delete this section for anonymized private-repo recipes.

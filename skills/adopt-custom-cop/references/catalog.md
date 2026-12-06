@@ -1,4 +1,4 @@
-# Awesome Custom Cops — Recipe Catalog Reference
+# Awesome Custom Cops: Recipe Catalog Reference
 
 Use this catalog to match recipes to a target Ruby / Rails repository during an audit.
 Each recipe lives in `awesome-custom-cops` at `recipes/<category>/<recipe_name>/` (`README.md`, `cop.rb`, `cop_spec.rb`).
@@ -10,7 +10,7 @@ Each recipe lives in `awesome-custom-cops` at `recipes/<category>/<recipe_name>/
 | Recipe | Stack Prerequisite | Quick Audit Signal (grep / check) | What It Prevents |
 |---|---|---|---|
 | `avoid_destroy_all` | ActiveRecord (`app/models/`) | `\.destroy_all\b` in `app/`, `lib/` | Loading all records into memory and running per-row `DELETE` queries |
-| `avoid_dependent_destroy` | ActiveRecord (`app/models/`) | `dependent:\s*:destroy` in `app/models/` | Recursive Ruby-level cascading deletes; nudges toward DB FKs or async cleanup |
+| `avoid_dependent_destroy` | ActiveRecord (`app/models/`) | `dependent:\s*:destroy` in `app/models/` | Ruby-level cascading deletes (use DB FKs or async cleanup instead) |
 | `no_add_reference_in_migrations` | Rails + PostgreSQL (`db/migrate/`) | `add_reference\|add_belongs_to\|\.references\b` in `db/migrate/` | Implicit non-concurrent index locks on large tables |
 | `avoid_connection_execute_for_reads` | ActiveRecord + Primary/Replica DB | `connection\.execute` with `SELECT`/`WITH` in `app/`, `lib/` | Read-only queries accidentally routed to the primary DB node |
 | `require_column_comment_in_migrations` | ActiveRecord (`db/migrate/`) | Existing migrations already using `comment:` or schema docs | Undocumented DB columns missing `comment:` options |
@@ -50,7 +50,7 @@ Each recipe lives in `awesome-custom-cops` at `recipes/<category>/<recipe_name>/
 
 | Recipe | Stack Prerequisite | Quick Audit Signal (grep / check) | What It Prevents |
 |---|---|---|---|
-| `single_public_method_service` | Service object layer (`app/services/`) | Service classes defining multiple public methods beyond `call` | Service objects degrading into unfocused utility bags |
+| `single_public_method_service` | Service object layer (`app/services/`) | Service classes defining multiple public methods beyond `call` | Extra public methods accumulating on service classes |
 
 ---
 

@@ -2,7 +2,7 @@
 
 ## Why
 
-Service objects tend to degrade into unfocused utility bags once engineers start adding extra public methods (`InvoiceService#send_email`, `InvoiceService#recalculate`, etc.). Enforcing that service classes only expose `call` / `self.call` (and `initialize`) keeps each service single-purpose and makes callers predictable.
+Service classes turn into grab-bag helpers once people keep adding extra public methods (`InvoiceService#send_email`, `InvoiceService#recalculate`). Limiting the public interface to `call` / `self.call` (and `initialize`) keeps each service focused on one job.
 
 ## Examples
 

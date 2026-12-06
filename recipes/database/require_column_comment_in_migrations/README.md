@@ -2,7 +2,7 @@
 
 ## Why
 
-In growing Rails applications, column names alone often lose context over time (`status`, `kind`, `flag`, `code`). Requiring a `comment:` option on `add_column` and `create_table` column definitions keeps schema documentation right inside `db/schema.rb` and database metadata—and avoids reviewers having to repeatedly ask "please add a column comment."
+Column names like `status`, `kind`, `flag`, or `code` lose context quickly as a Rails app ages. Requiring a `comment:` option on `add_column` and `create_table` keeps column descriptions in `db/schema.rb` and saves reviewers from repeatedly asking for them.
 
 ## Examples
 
