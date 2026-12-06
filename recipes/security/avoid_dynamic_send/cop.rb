@@ -18,7 +18,8 @@ module RuboCop
       #   when "json" then exporter.json
       #   end
       class AvoidDynamicSend < Base
-        MSG = "Avoid calling `%<method>s` with a dynamic method name; use a literal symbol/string or explicit `case` dispatch."
+        MSG = "Avoid calling `%<method>s` with a dynamic method name; " \
+              "use a literal symbol/string or explicit `case` dispatch."
         RESTRICT_ON_SEND = %i[send public_send __send__].freeze
 
         def on_send(node)

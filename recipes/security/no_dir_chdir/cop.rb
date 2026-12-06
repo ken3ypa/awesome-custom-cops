@@ -13,7 +13,8 @@ module RuboCop
       #   # good
       #   Open3.capture3("ls", chdir: tmp_dir)
       class NoDirChdir < Base
-        MSG = "Avoid `Dir.chdir`; it mutates process-global state and is not thread-safe. Pass `chdir:` to `Open3` or `system` instead."
+        MSG = "Avoid `Dir.chdir`; it mutates process-global state and is not thread-safe. " \
+              "Pass `chdir:` to `Open3` or `system` instead."
         RESTRICT_ON_SEND = %i[chdir].freeze
 
         def_node_matcher :dir_chdir?, <<~PATTERN

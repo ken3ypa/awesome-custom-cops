@@ -15,7 +15,13 @@ Contributions are welcome! This repository is built so that teams running **priv
 
 ## Recipe structure
 
-Create a folder under `recipes/<category>/<recipe_name>/`:
+Copy the starter scaffold from [`template/recipe/`](template/recipe/):
+
+```bash
+cp -r template/recipe recipes/<category>/<recipe_name>
+```
+
+Each recipe folder contains:
 
 ```text
 recipes/<category>/<recipe_name>/
@@ -42,4 +48,5 @@ Before opening a pull request, run:
 
 ```bash
 bundle exec rspec
+bundle exec rubocop
 ```

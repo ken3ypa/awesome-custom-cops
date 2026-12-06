@@ -1,10 +1,30 @@
+<div align="center">
+
 # Awesome Custom Cops
 
-Copy-pasteable **RuboCop custom cop recipes** (`cop.rb` + `cop_spec.rb` + docs) distilled from real-world Ruby and Rails codebases—no gem lock-in, tested against RuboCop in CI.
+**Copy-pasteable RuboCop custom cop recipes (`cop.rb` + `cop_spec.rb` + docs) distilled from real-world Ruby and Rails codebases.**
 
-Most high-value custom cops live inside private company repositories or are scattered across engineering blog posts. This repository gives you a place to **share anonymized recipes** (no public repo required) and **copy individual cops directly into your project** to tailor them to your team's conventions.
+No gem lock-in · Tested against RuboCop in CI · Ready for private repos & coding agents
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Ruby 3.4+](https://img.shields.io/badge/ruby-3.4%2B-cc342d.svg)](Gemfile)
+[![RuboCop 1.72+](https://img.shields.io/badge/rubocop-1.72%2B-black.svg)](Gemfile)
+[![Agent Skills](https://img.shields.io/badge/agent%20skills-2%20included-2ea44f.svg)](skills/)
+
+<p>
+  <a href="#how-to-use-a-recipe">Quick Start</a> ·
+  <a href="#use-with-coding-agents-agent-skills">Agent Skills</a> ·
+  <a href="#recipe-catalog-16-recipes">Recipes</a> ·
+  <a href="#real-world-cop-repositories">OSS Repos</a> ·
+  <a href="#guides--tooling">Guides</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+</div>
 
 ---
+
+Most high-value RuboCop custom cops live inside private company repositories or are scattered across engineering blog posts. This repository gives you a place to **share anonymized recipes** (no public source repo required) and **copy individual cops directly into your project** to tailor them to your team's conventions.
 
 ## How to Use a Recipe
 
@@ -39,6 +59,8 @@ Example prompt once installed:
 ---
 
 ## Recipe Catalog (16 Recipes)
+
+Jump to: [Database & Migrations](#database--migrations) · [Background Jobs](#background-jobs) · [Rails](#rails-views-controllers--time) · [Security & Safety](#security--safety) · [Architecture](#architecture) · [Testing](#testing)
 
 ### [Database & Migrations](recipes/database/)
 | Recipe | What it prevents | Files |
@@ -107,13 +129,18 @@ Open-source repositories worth browsing for additional custom cop inspiration:
 
 ---
 
-## Running Specs Locally
+## Running Specs & Linting Locally
 
 ```bash
 bundle install
 bundle exec rspec
+bundle exec rubocop
 ```
 
 ## Contributing
 
-Have a custom cop that saved your team in a **private repository**, or spotted a great pattern in a **tech blog**? You can submit a clean, anonymized recipe directly—see [CONTRIBUTING.md](CONTRIBUTING.md).
+Have a custom cop that saved your team in a **private repository**, or spotted a great pattern in a **tech blog**? Copy [`template/recipe/`](template/recipe/) and submit an anonymized recipe—or open a [Recipe Proposal issue](.github/ISSUE_TEMPLATE/recipe_idea.yml) with just the idea. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Released under the [MIT License](LICENSE).

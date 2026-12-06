@@ -14,7 +14,8 @@ module RuboCop
       #   # good
       #   connection.select_all("SELECT * FROM reports")
       class AvoidConnectionExecuteForReads < Base
-        MSG = "Avoid `connection.execute` for SELECT queries; use `select_all` or ActiveRecord queries so reads can hit replicas."
+        MSG = "Avoid `connection.execute` for SELECT queries; " \
+              "use `select_all` or ActiveRecord queries so reads can hit replicas."
         RESTRICT_ON_SEND = %i[execute].freeze
         SELECT_SQL = /\A\s*(?:SELECT|WITH)\b/i
 

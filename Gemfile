@@ -2,5 +2,5 @@
 
 source "https://rubygems.org"
 
-gem "rubocop", "~> 1.72"
 gem "rspec", "~> 3.13"
+gem "rubocop", "~> 1.72"

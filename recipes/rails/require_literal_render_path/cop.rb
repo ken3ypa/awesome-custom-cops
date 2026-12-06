@@ -21,6 +21,7 @@ module RuboCop
 
         def on_send(node)
           return if node.receiver
+
           first_arg = node.first_argument
           return unless first_arg
 

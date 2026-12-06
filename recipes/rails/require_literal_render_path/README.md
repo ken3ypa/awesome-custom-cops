@@ -37,7 +37,7 @@ Custom/RequireLiteralRenderPath:
 
 ## Customization ideas
 
-- If your controllers render ViewComponent instances (`render MyComponent.new(...)`), allow `send` nodes ending in `.new` before flagging `first_arg`.
+- If your controllers render ViewComponent instances (`render MyComponent.new(...)`) or Rails implicit object partials (`render @post`), allow `send` / `ivar` nodes as appropriate before flagging `first_arg`.
 
 ## Inspired by
 

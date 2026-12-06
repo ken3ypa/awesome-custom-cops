@@ -29,8 +29,10 @@ RSpec.describe "Catalog integrity" do
       recipe_name = dir.basename.to_s
 
       expect(root_readme).to include("#{rel}/"), "Missing #{rel}/ in root README.md"
-      expect(category_readme).to include("#{recipe_name}/"), "Missing #{recipe_name}/ in #{dir.parent.relative_path_from(root)}/README.md"
-      expect(skill_catalog).to include("`#{recipe_name}`"), "Missing `#{recipe_name}` in skills/adopt-custom-cop/references/catalog.md"
+      expect(category_readme).to include("#{recipe_name}/"),
+                                 "Missing #{recipe_name}/ in #{dir.parent.relative_path_from(root)}/README.md"
+      expect(skill_catalog).to include("`#{recipe_name}`"),
+                               "Missing `#{recipe_name}` in skills/adopt-custom-cop/references/catalog.md"
     end
   end
 

@@ -21,7 +21,8 @@ module RuboCop
       #     def perform(id); end
       #   end
       class RequireIdempotentWorker < Base
-        MSG = "Declare `idempotent!` on Sidekiq workers, or disable this cop with a comment explaining why retries are unsafe."
+        MSG = "Declare `idempotent!` on Sidekiq workers, " \
+              "or disable this cop with a comment explaining why retries are unsafe."
 
         def_node_search :includes_sidekiq?, <<~PATTERN
           (send nil? :include (const (const {nil? cbase} :Sidekiq) {:Job :Worker}))

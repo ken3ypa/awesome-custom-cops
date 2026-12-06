@@ -1,0 +1,50 @@
+name: Propose a custom cop recipe
+description: Share a useful custom cop idea (no code required—anonymized patterns from private repos or tech blogs are welcome)
+labels: ["recipe-idea"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Short rule summary
+      placeholder: e.g., Require statement_timeout on long-running rake tasks
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Database & Migrations
+        - Background Jobs
+        - Rails Views, Controllers & Time
+        - Security & Safety
+        - Architecture
+        - Testing
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it prevent?
+      description: Briefly explain the bug, incident, or recurring review comment this cop catches.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Bad / Good Ruby examples
+      render: ruby
+      placeholder: |
+        # bad
+        ...
+
+        # good
+        ...
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Reference link (optional)
+      description: Optional blog post or commit-pinned OSS link. Leave blank if from a private repo.

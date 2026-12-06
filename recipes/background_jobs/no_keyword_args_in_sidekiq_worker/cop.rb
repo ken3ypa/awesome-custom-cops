@@ -20,7 +20,8 @@ module RuboCop
       #     def perform(user_id, options = {}); end
       #   end
       class NoKeywordArgsInSidekiqWorker < Base
-        MSG = "Do not use keyword arguments in Sidekiq worker `perform` methods; JSON serialization turns keys into strings."
+        MSG = "Do not use keyword arguments in Sidekiq worker `perform` methods; " \
+              "JSON serialization turns keys into strings."
 
         def_node_search :includes_sidekiq?, <<~PATTERN
           (send nil? :include (const (const {nil? cbase} :Sidekiq) {:Job :Worker}))

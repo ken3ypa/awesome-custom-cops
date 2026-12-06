@@ -1,0 +1,24 @@
+name: Bug report / false positive
+description: Report a false positive, false negative, or broken link in a recipe or Agent Skill
+labels: ["bug"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Affected recipe or skill
+      placeholder: e.g., recipes/database/avoid_destroy_all
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Ruby snippet or steps to reproduce
+      render: ruby
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true

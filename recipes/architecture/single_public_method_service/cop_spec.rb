@@ -47,4 +47,22 @@ RSpec.describe RuboCop::Cop::Custom::SinglePublicMethodService, :config do
       end
     RUBY
   end
+
+  it "does not register an offense when a helper is hidden with `private :method_name` or `private def`" do
+    expect_no_offenses(<<~RUBY)
+      class PublishInvoiceService
+        def call
+          send_email
+          log_event
+        end
+
+        def send_email
+        end
+        private :send_email
+
+        private def log_event
+        end
+      end
+    RUBY
+  end
 end
